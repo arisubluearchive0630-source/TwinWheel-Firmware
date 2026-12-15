@@ -18,7 +18,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'SysConfig failed' }
   if ($ConfigOnly) {return}
   $flags = @('-mcpu=cortex-m0plus','-march=thumbv6m','-mthumb','-mfloat-abi=soft','-std=c11','-gdwarf-3','-O0','-Wall',"-I$out","-I$root\src","-I$cmsis","-I$src",'@device.opt')
-  $files = @(Get-ChildItem "$root\src" -Filter *.c -Recurse) + @(Get-ChildItem $out -Filter *.c)
+  $files = @(Get-ChildItem "$root\src","$root\Runtime" -Filter *.c -Recurse) + @(Get-ChildItem $out -Filter *.c)
   if (!($files.Name -match '^startup_')) { $files += Get-Item "$src\ti\devices\msp\m0p\startup_system_files\ticlang\startup_mspm0g350x_ticlang.c" }
   $objs = @()
   foreach ($file in $files) {
