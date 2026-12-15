@@ -1,0 +1,39 @@
+{
+    "configurations": [
+        {
+            "name": "MSPM0G3507",
+            "compilerPath": "${workspaceFolder}/ccs/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmclang.exe",
+            "intelliSenseMode": "windows-clang-arm",
+            "cStandard": "c11",
+            "defines": [
+                "__MSPM0G3507__",
+                "__USE_SYSCONFIG__",
+                "__ARM_ARCH_6M__=1",
+                "__ti_version__=50101",
+                "__clang__=1",
+                "__GNUC__=4"
+            ],
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/build",
+                "${workspaceFolder}/sdk/source",
+                "${workspaceFolder}/sdk/source/third_party/CMSIS/Core/Include",
+                "${workspaceFolder}/ccs/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include",
+                "${workspaceFolder}/ccs/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c"
+            ],
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/src",
+                    "${workspaceFolder}/build",
+                    "${workspaceFolder}/sdk/source/ti/driverlib"
+                ]
+            },
+            "compilerArgs": [
+                "-mcpu=cortex-m0plus",
+                "-mthumb",
+                "-mfloat-abi=soft"
+            ]
+        }
+    ],
+    "version": 4
+}

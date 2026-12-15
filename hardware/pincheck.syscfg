@@ -1,0 +1,53 @@
+//@cliArgs --device "MSPM0G3507" --package "LQFP-64(PM)" --part "Default"
+//@v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)"
+// Planning only. Do not flash. No motor-safe initialization is implied.
+const SYSCTL = scripting.addModule("/ti/driverlib/SYSCTL");
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.clockTreeEn = true;
+const adc = scripting.addModule("/ti/driverlib/ADC12", {}, false).addInstance();
+adc.$name="GRAY";
+adc.samplingOperationMode="sequence";
+adc.endAdd=7;
+adc.sampClkSrc="DL_ADC12_CLOCK_ULPCLK";
+adc.sampClkDiv="DL_ADC12_CLOCK_DIVIDE_8";
+adc.sampleTime0="10 us";
+adc.peripheral.$assign="ADC0";
+["PA27","PA26","PA25","PA24","PB25","PB24","PB20","PA22"].forEach((pin,i)=>{
+ adc["adcMem"+i+"chansel"]="DL_ADC12_INPUT_CHAN_"+i;
+ adc.peripheral["adcPin"+i].$assign=pin;
+});
+const bus=scripting.addModule("/ti/driverlib/I2C",{},false).addInstance();
+bus.$name="IMU";
+bus.basicEnableController=true;
+bus.peripheral.$assign="I2C1";
+bus.peripheral.sdaPin.$assign="PB3";
+bus.peripheral.sclPin.$assign="PB2";
+const uart=scripting.addModule("/ti/driverlib/UART",{},false).addInstance();
+uart.$name="VOFA";
+uart.peripheral.$assign="UART0";
+uart.targetBaudRate=115200;
+uart.peripheral.txPin.$assign="PA10";
+uart.peripheral.rxPin.$assign="PA11";
+const pwm=scripting.addModule("/ti/driverlib/PWM",{},false).addInstance();
+pwm.$name="MOTOR";
+pwm.timerCount=1600;
+pwm.peripheral.$assign="TIMG0";
+pwm.peripheral.ccp0Pin.$assign="PA12";
+pwm.peripheral.ccp1Pin.$assign="PA13";
+const gpio=scripting.addModule("/ti/driverlib/GPIO",{},false);
+function group(name,items,input){
+ const g=gpio.addInstance();
+ g.$name=name;
+ g.port="PORTB";
+ g.associatedPins.create(items.length);
+ items.forEach(([n,p],i)=>{
+  const x=g.associatedPins[i];
+  x.$name=n;
+  x.assignedPin=String(p);
+  if(input)x.direction="INPUT";
+ });
+}
+group("DRIVE",[["AIN1",8],["AIN2",9],["BIN1",10],["BIN2",11],["STBY",12]],false);
+group("ENC",[["LA",6],["LB",7],["RA",14],["RB",15]],true);
+group("UI_OUT",[["LED",22],["BUZZ",23]],false);
+group("KEY",[["MODE",0],["START",1]],true);

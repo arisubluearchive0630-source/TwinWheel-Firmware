@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "TI | MSPM0G3507 (XDS110)",
+      "type": "ccs-openocd",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}",
+      "device": "MSPM0G3507",
+      "executable": "${workspaceFolder}/build/TexasFinalTask.out",
+      "preLaunchTask": "MSPM0: Build",
+      "runToEntryPoint": "main",
+      "toolchainPrefix": "arm-none-eabi",
+      "armToolchainPath": "${env:LOCALAPPDATA}/Texas Instruments/CCSVSC/resources/debug_1_0_0/gdb/bin",
+      "gdbPath": "${env:LOCALAPPDATA}/Texas Instruments/CCSVSC/resources/debug_1_0_0/gdb/bin/arm-none-eabi-gdb.exe",
+      "objdumpPath": "${env:LOCALAPPDATA}/Texas Instruments/CCSVSC/resources/debug_1_0_0/gdb/bin/arm-none-eabi-objdump.exe",
+      "serverpath": "${env:LOCALAPPDATA}/Texas Instruments/CCSVSC/resources/debug_1_0_0/openocd/bin/openocd.exe",
+      "searchDir": [
+        "${env:LOCALAPPDATA}/Texas Instruments/CCSVSC/resources/debug_1_0_0/openocd/share/openocd/scripts"
+      ],
+      "configFiles": [
+        "board/ti_mspm0_launchpad.cfg"
+      ],
+      "svdFile": "${env:LOCALAPPDATA}/Texas Instruments/CCSVSC/resources/debug_1_0_0/device-support/mspm0/MSPM0G350X.svd"
+    }
+  ]
+}

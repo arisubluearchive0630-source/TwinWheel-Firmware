@@ -1,0 +1,8 @@
+{
+  "files.exclude": {"**/.local":true,"downloads":true,"ccs*":true},
+  "files.watcherExclude": {"**/sdk/**":true,"**/ccs*/**":true,"**/downloads/**":true,"**/.local/**":true},
+  "search.exclude": {"sdk":true,"ccs*":true,"downloads":true,"build":true,".local":true},
+  "files.associations": {"*.syscfg":"javascript","*.h":"c"},
+  "C_Cpp.intelliSenseCachePath": "${workspaceFolder}/.local/ipch",
+  "C_Cpp.default.browse.databaseFilename": "${workspaceFolder}/.local/browse.vc.db"
+}

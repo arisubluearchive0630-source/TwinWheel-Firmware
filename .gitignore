@@ -1,0 +1,7 @@
+/downloads/
+/sdk/
+/ccs*/
+/build/
+/.local/
+/.vscode/ipch/
+

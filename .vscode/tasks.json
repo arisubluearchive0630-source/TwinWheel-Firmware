@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MSPM0: Build",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/build.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "MSPM0: Check XDS110",
+      "type": "process",
+      "command": "${workspaceFolder}/ccs/ccs/ccs_base/common/uscif/xds110/xdsdfu.exe",
+      "args": [
+        "-e"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/check-pins.ps1"
+      ],
+      "type": "process",
+      "label": "MSPM0: Check pin plan",
+      "problemMatcher": "$gcc",
+      "command": "powershell.exe"
+    }
+  ]
+}
