@@ -32,7 +32,12 @@ const Board = scripting.addModule("/ti/driverlib/Board", {}, false);
 SYSCTL.forceDefaultClkConfig = true;
 SYSCTL.clockTreeEn           = true;
 
+// I2C timing uses a free-running timebase: 32 MHz BUSCLK / 32 = 1 MHz.
+// Count up from 0 through 65535 so delay_us() can subtract uint16_t timestamps across rollover.
+// SysConfig starts TIMA0 during initialization; the LED test uses CPU-cycle delays.
 TIMER1.$name            = "TIMER_us";
+TIMER1.timerMode        = "PERIODIC_UP";
+TIMER1.timerPeriod      = "65.536 ms";
 TIMER1.timerClkPrescale = 32;
 TIMER1.timerStartTimer  = true;
 
