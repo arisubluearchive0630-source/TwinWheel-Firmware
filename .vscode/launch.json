@@ -8,7 +8,8 @@
       "servertype": "openocd",
       "cwd": "${workspaceFolder}",
       "device": "MSPM0G3507",
-      "executable": "${workspaceFolder}/build/TexasFinalTask.out",
+      // 调试扩展会以 cwd 为基准解析此路径，使用相对路径避免重复拼接目录。
+      "executable": "build/TexasFinalTask.out",
       "preLaunchTask": "MSPM0: Build",
       "runToEntryPoint": "main",
       "toolchainPrefix": "arm-none-eabi",

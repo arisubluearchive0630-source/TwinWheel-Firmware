@@ -2,6 +2,45 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "MSPM0: 仅烧录已有固件（Type-C 串口 BSL）",
+      "detail": "持续等待所选串口的 BSL 响应，连接成功后烧录一次并退出。可通过终止任务取消等待。",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/flash.ps1",
+        "-Port",
+        "${input:bslPort}",
+        "-WaitForBsl"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "MSPM0: 仅校验板上固件（不擦写）",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/tools/flash.ps1",
+        "-Port", "${input:verifyPort}", "-WaitForBsl", "-VerifyOnly"
+      ],
+      "problemMatcher": []
+    },
+    {
       "label": "MSPM0: Build",
       "type": "process",
       "command": "powershell.exe",
@@ -42,6 +81,20 @@
       "label": "MSPM0: Check pin plan",
       "problemMatcher": "$gcc",
       "command": "powershell.exe"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "verifyPort",
+      "type": "promptString",
+      "description": "选择串口，等待 BSL 并核对板上固件与本地 .out 的 CRC",
+      "default": "COM5"
+    },
+    {
+      "id": "bslPort",
+      "type": "promptString",
+      "description": "目标板串口。任务会等待 BSL 就绪后自动烧录，擦除主 Flash",
+      "default": "COM5"
     }
   ]
 }

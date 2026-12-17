@@ -1,7 +1,34 @@
+# Local TI tools and SDK
 /downloads/
 /sdk/
 /ccs*/
-/build/
 /.local/
+
+# Build output and generated SysConfig files
+/build/
+/Debug/
+/Release/
+*.obj
+*.o
+*.d
+*.out
+*.elf
+*.map
+*.hex
+*.bin
+
+# Editor caches (keep shared VS Code settings)
 /.vscode/ipch/
+/.vscode/.browse.VC.db*
+/.cache/clangd/
+/.metadata/
+*.swp
+*~
+
+# Local logs and OS files
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
+.DS_Store
 

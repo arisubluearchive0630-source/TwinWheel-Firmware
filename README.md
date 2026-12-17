@@ -1,5 +1,18 @@
 # TexasFinalTask · MSPM0G3507
 
+## 通过 Type-C 串口单独烧录
+
+此任务适用于 CH340 接到 MSPM0G3507 的 UART BSL、且芯片使用出厂 BSL 密码的板子。
+烧录会擦除主 Flash，包括其中保存的用户数据。请先确认板型和串口。
+
+1. 若改过源码，先按 Ctrl+Shift+B 编译。烧录任务直接使用已有的 `build/TexasFinalTask.out`。
+2. 关闭占用串口的软件。按 Ctrl+Shift+P，选择“任务: 运行任务”，再选择“MSPM0: 仅烧录已有固件（Type-C 串口 BSL）”。确认串口号后按回车，任务开始持续等待 BSL。
+3. 按住 BSL，按下并松开 RST，约一秒后松开 BSL。检测成功后任务在同一个串口会话内自动烧录。等待期间可终止任务，烧录或校验失败时任务会退出。
+4. 看到 `Flash verified` 后退出下载模式，按复位键运行程序。
+
+如需只检查握手，在工程根目录运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/flash.ps1 -Port COM5 -ProbeOnly`。
+看到 `BSL connected` 才表示串口引导程序已响应。若握手失败，请核对下载模式和板卡的 USB 转串口接线。
+
 目标为 LP-MSPM0G3507，使用 C、TI Arm Clang、SysConfig 和 DriverLib。初始程序源自 TI MSPM0 SDK 2.11.00.07 的 gpio_toggle_output，使用 GPIOB 22、26、27 和测试引脚 16。自制板请先核对引脚与电路。
 
 ## 使用
