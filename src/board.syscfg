@@ -18,6 +18,8 @@ const GPIO1  = GPIO.addInstance();
 const SYSCTL = scripting.addModule("/ti/driverlib/SYSCTL");
 const TIMER  = scripting.addModule("/ti/driverlib/TIMER", {}, false);
 const TIMER1 = TIMER.addInstance();
+const UART   = scripting.addModule("/ti/driverlib/UART", {}, false);
+const UART1  = UART.addInstance();
 
 /**
  * Write custom configuration values to the imported modules.
@@ -32,14 +34,26 @@ const Board = scripting.addModule("/ti/driverlib/Board", {}, false);
 SYSCTL.forceDefaultClkConfig = true;
 SYSCTL.clockTreeEn           = true;
 
-// I2C timing uses a free-running timebase: 32 MHz BUSCLK / 32 = 1 MHz.
-// Count up from 0 through 65535 so delay_us() can subtract uint16_t timestamps across rollover.
-// SysConfig starts TIMA0 during initialization; the LED test uses CPU-cycle delays.
 TIMER1.$name            = "TIMER_us";
 TIMER1.timerMode        = "PERIODIC_UP";
 TIMER1.timerPeriod      = "65.536 ms";
 TIMER1.timerClkPrescale = 32;
 TIMER1.timerStartTimer  = true;
+
+UART1.$name                            = "UART_CH340";
+UART1.targetBaudRate                   = 115200;
+UART1.peripheral.$assign               = "UART0";
+UART1.peripheral.rxPin.$assign         = "PA11";
+UART1.peripheral.txPin.$assign         = "PA10";
+UART1.txPinConfig.$name                = "ti_driverlib_gpio_GPIOPinGeneric0";
+UART1.txPinConfig.direction            = scripting.forceWrite("OUTPUT");
+UART1.txPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+UART1.txPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+UART1.txPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+UART1.rxPinConfig.$name                = "ti_driverlib_gpio_GPIOPinGeneric1";
+UART1.rxPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+UART1.rxPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+UART1.rxPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
 
 /**
  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
@@ -51,13 +65,3 @@ Board.peripheral.$suggestSolution            = "DEBUGSS";
 Board.peripheral.swclkPin.$suggestSolution   = "PA20";
 Board.peripheral.swdioPin.$suggestSolution   = "PA19";
 TIMER1.peripheral.$suggestSolution           = "TIMA0";
-
-const UART = scripting.addModule("/ti/driverlib/UART", {}, false);
-const serial = UART.addInstance();
-serial.$name = "UART_CH340";
-serial.uartClkSrc = "BUSCLK";
-serial.ovsRate = "16";
-serial.targetBaudRate = 9600;
-serial.peripheral.$assign = "UART0";
-serial.peripheral.txPin.$assign = "PA10";
-serial.peripheral.rxPin.$assign = "PA11";
