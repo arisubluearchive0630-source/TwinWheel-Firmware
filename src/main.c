@@ -1,28 +1,39 @@
 #include "ti_msp_dl_config.h"
+#include "../Runtime/Communication/MPU6050.h"
 #include "../Runtime/Universal/delay_us.h"
 #include "../Runtime/Universal/uart_printf.h"
-#include <math.h>
-/* 仅在本文件中使用 printf 调用串口打印函数。 */
-#define printf(...) UART_Printf(__VA_ARGS__)
-int time = 0;
-/**
- * @brief 在 PB2 上临时测试呼吸灯。
- * @details 通过 TIMA0 提供的短延时产生软件 PWM。外层 for 逐级提高再降低
- *          占空比，内层 for 在每一级输出多个 PWM 周期，让亮度反复渐亮、渐暗。
- *          假定 LED 高电平点亮。GPIO 操作和中断会给 PWM 周期带来额外开销。
- *          每轮呼吸结束后通过串口发送一行 Hello world。
- *          无参数。持续运行，无返回值。
- */
 int main(void)
 {
-
     SYSCFG_DL_init();
-    double x = 0;
-    float multiplier=0.01;
+    IIC_Init();                       /* 初始化 IIC 总线 */
+    IIC_Status status = IIC_BUS_BUSY; // 防止二次调用WAKE函数
+    do
+    {
+        status = MPU6050_Wake();
+        UART_Printf("Checking IIC status...\r\n");
+        if (status == IIC_OK)
+        {
+            UART_Printf("IIC check passed\r\n");
+        }
+        else
+        {
+            UART_Printf("IIC check failed...\r\n");
+        }
+        delay_us(50000U);
+        delay_us(50000U);
+    } while (status != IIC_OK); // 阻塞等待iic就绪
+
+    // 在这里编写执行逻辑
     while (1)
     {
-        x += 0.01*multiplier;
-        multiplier+=0.01;
-        printf("%f,%f\r\n", 200*sinf(x*2),x);
+        MPU6050_RawFrame frame; /* 当前帧的 14 个原始字节 */
+        status = MPU6050_ReadRaw(&frame);
+        if (status != IIC_OK)
+            continue; // 读取失败喵
+        /* 同一帧换算得到的七个物理量 */
+        const MPU6050_Data data = MPU6050_DecodeRaw(&frame);
+        UART_Printf("%.6f,%.6f,%.6f,%.1f,%.6f,%.6f,%.6f\r\n",
+                    data.ax, data.ay, data.az, data.temp,
+                    data.rotatex, data.rotatey, data.rotatez);
     }
 }
