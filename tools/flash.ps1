@@ -10,6 +10,11 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot)
 
+if (!$ProbeOnly -and !$VerifyOnly) {
+    & "$PSScriptRoot/build.ps1"
+    if ($LASTEXITCODE -ne 0) { throw 'Build failed. Flash cancelled.' }
+}
+
 # Use the same TI compiler installation as build.ps1. Never reuse an old binary.
 $copy = Get-Item 'ccs/ccs/tools/compiler/ti-cgt-armllvm_*/bin/tiarmobjcopy.exe' |
     Select-Object -First 1

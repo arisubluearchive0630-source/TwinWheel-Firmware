@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "MSPM0: 仅烧录已有固件（Type-C 串口 BSL）",
+      "label": "MSPM0: 编译并烧录（Type-C 串口 BSL）",
       "detail": "持续等待所选串口的 BSL 响应，连接成功后烧录一次并退出。可通过终止任务取消等待。",
       "type": "process",
       "command": "powershell.exe",
