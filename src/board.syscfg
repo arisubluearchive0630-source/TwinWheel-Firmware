@@ -51,3 +51,13 @@ Board.peripheral.$suggestSolution            = "DEBUGSS";
 Board.peripheral.swclkPin.$suggestSolution   = "PA20";
 Board.peripheral.swdioPin.$suggestSolution   = "PA19";
 TIMER1.peripheral.$suggestSolution           = "TIMA0";
+
+const UART = scripting.addModule("/ti/driverlib/UART", {}, false);
+const serial = UART.addInstance();
+serial.$name = "UART_CH340";
+serial.uartClkSrc = "BUSCLK";
+serial.ovsRate = "16";
+serial.targetBaudRate = 9600;
+serial.peripheral.$assign = "UART0";
+serial.peripheral.txPin.$assign = "PA10";
+serial.peripheral.rxPin.$assign = "PA11";
