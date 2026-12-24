@@ -1,5 +1,7 @@
 # TexasFinalTask · MSPM0G3507
 
+本项目采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE) 源码可用许可证。该许可证排除 Anthropic 及条款中定义的其他主体。另附许可声明的第三方文件沿用各自的许可条款。
+
 ## 通过 Type-C 串口单独烧录
 
 此任务适用于 CH340 接到 MSPM0G3507 的 UART BSL、且芯片使用出厂 BSL 密码的板子。

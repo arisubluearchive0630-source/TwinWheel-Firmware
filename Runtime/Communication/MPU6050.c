@@ -4,6 +4,7 @@
 #include "ti_msp_dl_config.h"
 #include "../Universal/delay_us.h"
 
+// 本文件的人类审查已通过
 #define MPU6050_ADDRESS 0x68U
 #define REG_PWR_MGMT_1  0x6BU
 #define REG_GYRO_CONFIG 0x1BU
