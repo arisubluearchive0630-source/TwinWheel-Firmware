@@ -24,10 +24,40 @@ const UART1  = UART.addInstance();
 /**
  * Write custom configuration values to the imported modules.
  */
-GPIO1.$name                         = "GPIO_LEDs";
-GPIO1.port                          = "PORTB";
-GPIO1.associatedPins[0].$name       = "PIN_LED_B2";
-GPIO1.associatedPins[0].assignedPin = "2";
+GPIO1.$name                          = "QTI_Group";
+GPIO1.associatedPins.create(8);
+GPIO1.associatedPins[0].$name        = "QTI1";
+GPIO1.associatedPins[0].direction    = "INPUT";
+GPIO1.associatedPins[0].assignedPort = "PORTA";
+GPIO1.associatedPins[0].assignedPin  = "14";
+GPIO1.associatedPins[1].$name        = "QTI2";
+GPIO1.associatedPins[1].direction    = "INPUT";
+GPIO1.associatedPins[1].assignedPort = "PORTA";
+GPIO1.associatedPins[1].assignedPin  = "15";
+GPIO1.associatedPins[2].$name        = "QTI3";
+GPIO1.associatedPins[2].direction    = "INPUT";
+GPIO1.associatedPins[2].assignedPin  = "16";
+GPIO1.associatedPins[2].assignedPort = "PORTA";
+GPIO1.associatedPins[3].$name        = "QTI4";
+GPIO1.associatedPins[3].direction    = "INPUT";
+GPIO1.associatedPins[3].assignedPort = "PORTA";
+GPIO1.associatedPins[3].assignedPin  = "17";
+GPIO1.associatedPins[4].$name        = "QTI5";
+GPIO1.associatedPins[4].direction    = "INPUT";
+GPIO1.associatedPins[4].assignedPort = "PORTA";
+GPIO1.associatedPins[4].assignedPin  = "18";
+GPIO1.associatedPins[5].$name        = "QTI6";
+GPIO1.associatedPins[5].direction    = "INPUT";
+GPIO1.associatedPins[5].assignedPort = "PORTB";
+GPIO1.associatedPins[5].assignedPin  = "18";
+GPIO1.associatedPins[6].$name        = "QTI7";
+GPIO1.associatedPins[6].direction    = "INPUT";
+GPIO1.associatedPins[6].assignedPort = "PORTB";
+GPIO1.associatedPins[6].assignedPin  = "19";
+GPIO1.associatedPins[7].$name        = "QTI8";
+GPIO1.associatedPins[7].direction    = "INPUT";
+GPIO1.associatedPins[7].assignedPin  = "21";
+GPIO1.associatedPins[7].assignedPort = "PORTA";
 
 const Board = scripting.addModule("/ti/driverlib/Board", {}, false);
 
@@ -60,7 +90,14 @@ UART1.rxPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
  * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
  * re-solve from scratch.
  */
-GPIO1.associatedPins[0].pin.$suggestSolution = "PB2";
+GPIO1.associatedPins[0].pin.$suggestSolution = "PA14";
+GPIO1.associatedPins[1].pin.$suggestSolution = "PA15";
+GPIO1.associatedPins[2].pin.$suggestSolution = "PA16";
+GPIO1.associatedPins[3].pin.$suggestSolution = "PA17";
+GPIO1.associatedPins[4].pin.$suggestSolution = "PA18";
+GPIO1.associatedPins[5].pin.$suggestSolution = "PB18";
+GPIO1.associatedPins[6].pin.$suggestSolution = "PB19";
+GPIO1.associatedPins[7].pin.$suggestSolution = "PA21";
 Board.peripheral.$suggestSolution            = "DEBUGSS";
 Board.peripheral.swclkPin.$suggestSolution   = "PA20";
 Board.peripheral.swdioPin.$suggestSolution   = "PA19";
